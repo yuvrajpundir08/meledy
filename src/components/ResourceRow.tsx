@@ -1,5 +1,6 @@
 import type { Resource } from "@/lib/types";
 import { formatCount } from "@/lib/score";
+import Image from "next/image";
 import { Verdict } from "./Verdict";
 
 export function ResourceRow({ resource, rank }: { resource: Resource; rank: number }) {
@@ -22,7 +23,17 @@ export function ResourceRow({ resource, rank }: { resource: Resource; rank: numb
         {rank}
       </span>
 
-      <div className="min-w-0">
+      <div className="min-w-0 sm:flex sm:gap-5">
+        {r.thumbnail && (
+          <Image
+            src={r.thumbnail}
+            alt=""
+            width={480}
+            height={360}
+            className={`mb-3 aspect-video shrink-0 rounded-2xl object-cover sm:mb-0 ${top ? "sm:w-56" : "sm:w-44"}`}
+          />
+        )}
+        <div className="min-w-0">
         <h2 className={`font-display font-bold leading-tight text-ink ${top ? "text-2xl" : "text-xl"}`}>
           <a
             href={r.url}
@@ -39,6 +50,7 @@ export function ResourceRow({ resource, rank }: { resource: Resource; rank: numb
         </p>
         <div className="mt-3 max-w-md">
           <Verdict sentiment={r.sentiment} delay={rank * 80} />
+        </div>
         </div>
       </div>
 

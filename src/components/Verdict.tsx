@@ -2,6 +2,9 @@ import type { Sentiment } from "@/lib/types";
 
 /** How students felt about a resource, as one stacked bar. */
 export function Verdict({ sentiment, delay = 0 }: { sentiment: Sentiment; delay?: number }) {
+  if (sentiment.commentsRead === 0) {
+    return <p className="text-sm text-ink-soft">Comments are turned off, so this is ranked on views and likes.</p>;
+  }
   const pct = (n: number) => Math.round(n * 100);
   const parts = [
     { key: "liked", value: sentiment.positive, color: "bg-olive" },

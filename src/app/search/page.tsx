@@ -42,7 +42,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
   if (!query) {
     return <p className="text-xl text-ink-soft">Type a subject or skill above to see the best free lessons for it.</p>;
   }
-  const { resources, isSample } = await findResources(query);
+  const { resources, fallback } = await findResources(query);
 
   return (
     <>
@@ -51,10 +51,12 @@ async function Results({ searchParams }: { searchParams: SP }) {
         {resources.length} free lessons, best first. The order comes from what students said in the comments, how many
         watched, and how many liked it.
       </p>
-      {isSample && (
+      {fallback && (
         <p className="mt-5 max-w-2xl rounded-2xl border-2 border-dashed border-sun bg-sun/10 px-4 py-3 text-sm text-ink">
-          These are sample results to show the layout. Real videos and real student comments arrive once Meledy is
-          connected to YouTube. The buttons open a YouTube search for this topic.
+          {fallback === "no-key"
+            ? "These are sample results to show the layout. Real videos and student comments appear once Meledy is connected to YouTube."
+            : "YouTube didn't answer just now, so these are sample results. Try again in a few minutes."}{" "}
+          The buttons open a YouTube search for this topic.
         </p>
       )}
       {resources.length === 0 ? (
