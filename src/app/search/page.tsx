@@ -66,7 +66,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
       ) : (
         <ol className="mt-8 flex flex-col gap-4">
           {resources.map((r, i) => (
-            <ResourceRow key={r.id} resource={r} rank={i + 1} />
+            <ResourceRow key={r.id} resource={r} rank={i + 1} topic={query} canVote={!fallback} />
           ))}
         </ol>
       )}

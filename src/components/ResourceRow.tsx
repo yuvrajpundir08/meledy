@@ -1,9 +1,18 @@
 import type { Resource } from "@/lib/types";
 import { formatCount } from "@/lib/score";
 import Image from "next/image";
+import { LessonFeedback } from "./LessonFeedback";
 import { Verdict } from "./Verdict";
 
-export function ResourceRow({ resource, rank }: { resource: Resource; rank: number }) {
+type Props = {
+  resource: Resource;
+  rank: number;
+  topic: string;
+  /** Off for sample results, so made-up lessons never collect votes. */
+  canVote: boolean;
+};
+
+export function ResourceRow({ resource, rank, topic, canVote }: Props) {
   const r = resource;
   const hours = Math.floor(r.durationMinutes / 60);
   const length = hours ? `${hours} h ${r.durationMinutes % 60} min` : `${r.durationMinutes} min`;
@@ -39,7 +48,7 @@ export function ResourceRow({ resource, rank }: { resource: Resource; rank: numb
             href={r.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none group-focus-within:underline decoration-sun decoration-4 underline-offset-4 hover:underline"
+            className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:underline decoration-sun decoration-4 underline-offset-4 hover:underline"
           >
             {r.title}
           </a>
@@ -51,6 +60,16 @@ export function ResourceRow({ resource, rank }: { resource: Resource; rank: numb
         <div className="mt-3 max-w-md">
           <Verdict sentiment={r.sentiment} delay={rank * 80} />
         </div>
+        {canVote && (
+          <LessonFeedback
+            title={r.title}
+            videoId={r.id}
+            topic={topic}
+            rank={rank}
+            score={r.score}
+            positiveShare={r.sentiment.commentsRead ? r.sentiment.positive : null}
+          />
+        )}
         </div>
       </div>
 
